@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Reglas del dueño</title><link rel="stylesheet" href="style.css"></head><body><main>
+<h1>🔒 Reglas del dueño</h1><br>
+<form id="f" class="bar"><input id="search" type="password" placeholder="Escribe tu clave" autocomplete="off" required><button class="hot">Abrir</button></form>
+<p id="out" style="white-space:pre-wrap"></p><br><a style="color:#22d3ee" href="./">← Volver</a></main>
+<script>
+const un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+document.getElementById('f').onsubmit=async e=>{e.preventDefault();const out=document.getElementById('out');out.textContent='Abriendo…';
+  try{const d=await(await fetch('reglas.enc.json')).json();
+    const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(document.getElementById('search').value.trim().toUpperCase()),'PBKDF2',false,['deriveKey']);
+    const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:un(d.salt),iterations:d.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+    out.textContent=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un(d.iv)},k,un(d.ct)));
+  }catch{out.textContent='Clave incorrecta.'}};
+</script></body></html>

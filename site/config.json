@@ -1,0 +1,15 @@
+{
+  "nombre": "PulsoMundi",
+  "binance": {
+    "pay_id": "",
+    "qr": "",
+    "usdt_direccion": "",
+    "usdt_red": ""
+  },
+  "publicidad": {
+    "adsense_cliente": "",
+    "adsense_slot": "",
+    "aads_unidad": ""
+  },
+  "contacto": ""
+}
